@@ -54,7 +54,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedCitiesPlaceholder => 'Saved Cities Screen';
 
   @override
-  String get settingsPlaceholder => 'Settings Screen';
+  String get settingsAccountUnavailable => 'Account information unavailable';
+
+  @override
+  String get settingsTemperatureUnit => 'Temperature Unit';
+
+  @override
+  String get settingsDefaultLocation => 'Default Location';
+
+  @override
+  String get settingsDeviceLocationDescription =>
+      'Uses your device\'s current location for weather.';
+
+  @override
+  String get settingsEditLocation => 'Edit default location';
+
+  @override
+  String get settingsUseDeviceLocation => 'Use device location';
+
+  @override
+  String get settingsChooseLocation => 'Choose a default location';
+
+  @override
+  String settingsPreferenceError(String message) {
+    return 'Couldn\'t load or save preferences: $message';
+  }
 
   @override
   String get savedCitiesSearchHint => 'Search for a city or place';
@@ -85,7 +109,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weatherFeelsLike(String value) {
-    return 'Feels like $value°';
+    return 'Feels like $value';
   }
 
   @override
@@ -100,6 +124,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forecastTitle => 'Next 5 days';
+
+  @override
+  String forecastTemperatureRange(String max, String min) {
+    return '$max / $min';
+  }
 
   @override
   String get weatherRetry => 'Retry';

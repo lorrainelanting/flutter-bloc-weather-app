@@ -25,3 +25,7 @@ class DashboardSavedCitySelected extends DashboardEvent {
   @override
   List<Object> get props => [location];
 }
+
+class DashboardDefaultLocationChanged extends DashboardEvent {
+  const DashboardDefaultLocationChanged();
+}

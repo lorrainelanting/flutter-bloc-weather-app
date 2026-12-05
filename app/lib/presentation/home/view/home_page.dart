@@ -2,14 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:generic_app/l10n/app_localizations.dart';
 import 'package:weather/weather.dart';
+import 'package:temperature/temperature.dart';
 import '../../../injection/injection.dart';
 import '../bloc/home_bloc.dart';
+import '../../settings/bloc/temperature_unit_bloc.dart';
 
 class HomePage extends StatelessWidget {
   final WeatherLocation? selectedLocation;
   final int selectionVersion;
+  final bool isDefaultLocationLoading;
 
-  const HomePage({super.key, this.selectedLocation, this.selectionVersion = 0});
+  const HomePage({
+    super.key,
+    this.selectedLocation,
+    this.selectionVersion = 0,
+    this.isDefaultLocationLoading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,16 +25,19 @@ class HomePage extends StatelessWidget {
       create: (context) {
         final bloc = getIt<HomeBloc>();
         final location = selectedLocation;
-        if (location == null) {
-          bloc.add(const LoadWeatherForCurrentLocation());
-        } else {
-          bloc.add(LoadWeatherForSavedLocation(location));
+        if (!isDefaultLocationLoading) {
+          if (location == null) {
+            bloc.add(const LoadWeatherForCurrentLocation());
+          } else {
+            bloc.add(LoadWeatherForSavedLocation(location));
+          }
         }
         return bloc;
       },
       child: HomeView(
         selectedLocation: selectedLocation,
         selectionVersion: selectionVersion,
+        isDefaultLocationLoading: isDefaultLocationLoading,
       ),
     );
   }
@@ -35,11 +46,13 @@ class HomePage extends StatelessWidget {
 class HomeView extends StatefulWidget {
   final WeatherLocation? selectedLocation;
   final int selectionVersion;
+  final bool isDefaultLocationLoading;
 
   const HomeView({
     super.key,
     required this.selectedLocation,
     required this.selectionVersion,
+    required this.isDefaultLocationLoading,
   });
 
   @override
@@ -59,11 +72,10 @@ class _HomeViewState extends State<HomeView> {
   @override
   void didUpdateWidget(covariant HomeView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.selectionVersion != oldWidget.selectionVersion &&
-        widget.selectedLocation != null) {
-      context.read<HomeBloc>().add(
-        LoadWeatherForSavedLocation(widget.selectedLocation!),
-      );
+    if (widget.selectionVersion != oldWidget.selectionVersion ||
+        widget.selectedLocation != oldWidget.selectedLocation ||
+        widget.isDefaultLocationLoading != oldWidget.isDefaultLocationLoading) {
+      _refreshWeather();
     }
   }
 
@@ -71,60 +83,71 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return BlocBuilder<HomeBloc, HomeState>(
-      builder: (context, state) {
-        if (state is HomeLoading || state is HomeInitial) {
-          return const Center(child: CircularProgressIndicator());
-        }
+    return BlocBuilder<TemperatureUnitBloc, TemperatureUnitState>(
+      builder: (context, unitState) {
+        return BlocBuilder<HomeBloc, HomeState>(
+          builder: (context, state) {
+            if (state is HomeLoading || state is HomeInitial) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-        if (state is HomeError) {
-          return _HomeErrorView(
-            message: state.isPermissionDenied
-                ? l10n.locationPermissionDenied
-                : state.message,
-            onRetry: _refreshWeather,
-          );
-        }
+            if (state is HomeError) {
+              return _HomeErrorView(
+                message: state.isPermissionDenied
+                    ? l10n.locationPermissionDenied
+                    : state.message,
+                onRetry: _refreshWeather,
+              );
+            }
 
-        if (state is HomeLoaded) {
-          final weather = state.weatherData;
-          return RefreshIndicator(
-            onRefresh: () async {
-              _refreshWeather();
-            },
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _CurrentWeatherCard(weather: weather, l10n: l10n),
-                const SizedBox(height: 24),
-                Text(
-                  l10n.forecastTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+            if (state is HomeLoaded) {
+              final weather = state.weatherData;
+              return RefreshIndicator(
+                onRefresh: () async {
+                  _refreshWeather();
+                },
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    _CurrentWeatherCard(
+                      weather: weather,
+                      l10n: l10n,
+                      unit: unitState.unit,
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      l10n.forecastTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: weather.forecasts.length,
+                      separatorBuilder: (_, _) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final forecast = weather.forecasts[index];
+                        return ListTile(
+                          leading: _WeatherIcon(icon: forecast.icon),
+                          title: Text(forecast.day),
+                          subtitle: Text(forecast.description),
+                          trailing: Text(
+                            l10n.forecastTemperatureRange(
+                              unitState.unit.format(forecast.maxTemp),
+                              unitState.unit.format(forecast.minTemp),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: weather.forecasts.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final forecast = weather.forecasts[index];
-                    return ListTile(
-                      leading: _WeatherIcon(icon: forecast.icon),
-                      title: Text(forecast.day),
-                      subtitle: Text(forecast.description),
-                      trailing: Text(
-                        '${forecast.maxTemp.round()}° / ${forecast.minTemp.round()}°',
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          );
-        }
+              );
+            }
 
-        return const SizedBox.shrink();
+            return const SizedBox.shrink();
+          },
+        );
       },
     );
   }
@@ -133,8 +156,13 @@ class _HomeViewState extends State<HomeView> {
 class _CurrentWeatherCard extends StatelessWidget {
   final WeatherData weather;
   final AppLocalizations l10n;
+  final TemperatureUnit unit;
 
-  const _CurrentWeatherCard({required this.weather, required this.l10n});
+  const _CurrentWeatherCard({
+    required this.weather,
+    required this.l10n,
+    required this.unit,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +172,7 @@ class _CurrentWeatherCard extends StatelessWidget {
           Text(weather.city, style: Theme.of(context).textTheme.headlineMedium),
           _WeatherIcon(icon: weather.icon, size: 72),
           Text(
-            '${weather.temperature.round()}°C',
+            unit.format(weather.temperature),
             style: Theme.of(context).textTheme.displayMedium,
           ),
           Text(weather.description),
@@ -153,7 +181,7 @@ class _CurrentWeatherCard extends StatelessWidget {
             spacing: 16,
             alignment: WrapAlignment.center,
             children: [
-              Text(l10n.weatherFeelsLike(weather.feelsLike.round().toString())),
+              Text(l10n.weatherFeelsLike(unit.format(weather.feelsLike))),
               Text(l10n.weatherHumidity(weather.humidity.toString())),
               Text(l10n.weatherWind(weather.windSpeed.toStringAsFixed(1))),
             ],

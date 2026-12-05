@@ -5,5 +5,7 @@ targets:
         generate_for:
           - lib/**
           - ../feature/weather/lib/**
+          - ../feature/location/lib/**
+          - ../feature/temperature/lib/**
           - ../feature/auth/lib/**
           - ../core/lib/**

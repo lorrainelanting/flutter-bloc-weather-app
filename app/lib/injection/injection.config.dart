@@ -21,9 +21,15 @@ import 'package:generic_app/presentation/auth/register/bloc/register_bloc.dart'
 import 'package:generic_app/presentation/home/bloc/home_bloc.dart' as _i55;
 import 'package:generic_app/presentation/saved_cities/bloc/saved_cities_bloc.dart'
     as _i64;
+import 'package:generic_app/presentation/settings/bloc/default_location_bloc.dart'
+    as _i137;
+import 'package:generic_app/presentation/settings/bloc/temperature_unit_bloc.dart'
+    as _i991;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:google_sign_in/google_sign_in.dart' as _i116;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:location/location.dart' as _i645;
+import 'package:temperature/temperature.dart' as _i943;
 import 'package:weather/domain/usecases/get_weather_by_location_usecase.dart'
     as _i584;
 import 'package:weather/domain/usecases/get_weather_for_saved_location_usecase.dart'
@@ -51,6 +57,27 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i217.SavedCitiesLocalDataSource>(
       () => registerModule.savedCitiesLocalDataSource,
     );
+    gh.lazySingleton<_i645.DefaultLocationLocalDataSource>(
+      () => registerModule.defaultLocationLocalDataSource,
+    );
+    gh.lazySingleton<_i943.TemperatureUnitLocalDataSource>(
+      () => registerModule.temperatureUnitLocalDataSource,
+    );
+    gh.lazySingleton<_i645.DefaultLocationRepository>(
+      () => registerModule.getDefaultLocationRepository(
+        gh<_i645.DefaultLocationLocalDataSource>(),
+      ),
+    );
+    gh.factory<_i645.GetDefaultLocationUseCase>(
+      () => registerModule.getGetDefaultLocationUseCase(
+        gh<_i645.DefaultLocationRepository>(),
+      ),
+    );
+    gh.factory<_i645.SetDefaultLocationUseCase>(
+      () => registerModule.getSetDefaultLocationUseCase(
+        gh<_i645.DefaultLocationRepository>(),
+      ),
+    );
     gh.lazySingleton<_i494.BaseApiClient>(
       () => registerModule.getBaseApiClient(gh<_i494.AppConfig>()),
     );
@@ -70,6 +97,33 @@ extension GetItInjectableX on _i174.GetIt {
       () => registerModule.getAuthRepository(
         gh<_i662.AuthLocalDataSource>(),
         gh<_i662.AuthRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i943.TemperatureUnitRepository>(
+      () => registerModule.getTemperatureUnitRepository(
+        gh<_i943.TemperatureUnitLocalDataSource>(),
+      ),
+    );
+    gh.factory<_i943.GetTemperatureUnitUseCase>(
+      () => registerModule.getGetTemperatureUnitUseCase(
+        gh<_i943.TemperatureUnitRepository>(),
+      ),
+    );
+    gh.factory<_i943.SetTemperatureUnitUseCase>(
+      () => registerModule.getSetTemperatureUnitUseCase(
+        gh<_i943.TemperatureUnitRepository>(),
+      ),
+    );
+    gh.factory<_i991.TemperatureUnitBloc>(
+      () => _i991.TemperatureUnitBloc(
+        gh<_i943.GetTemperatureUnitUseCase>(),
+        gh<_i943.SetTemperatureUnitUseCase>(),
+      ),
+    );
+    gh.factory<_i137.DefaultLocationBloc>(
+      () => _i137.DefaultLocationBloc(
+        gh<_i645.GetDefaultLocationUseCase>(),
+        gh<_i645.SetDefaultLocationUseCase>(),
       ),
     );
     gh.lazySingleton<_i217.WeatherRepository>(

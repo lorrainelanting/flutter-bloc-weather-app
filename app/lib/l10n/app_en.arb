@@ -18,7 +18,19 @@
 
   "homeScreenPlaceholder": "Home Screen - Weather Forecast",
   "savedCitiesPlaceholder": "Saved Cities Screen",
-  "settingsPlaceholder": "Settings Screen",
+  "settingsAccountUnavailable": "Account information unavailable",
+  "settingsTemperatureUnit": "Temperature Unit",
+  "settingsDefaultLocation": "Default Location",
+  "settingsDeviceLocationDescription": "Uses your device's current location for weather.",
+  "settingsEditLocation": "Edit default location",
+  "settingsUseDeviceLocation": "Use device location",
+  "settingsChooseLocation": "Choose a default location",
+  "settingsPreferenceError": "Couldn't load or save preferences: {message}",
+  "@settingsPreferenceError": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
 
   "savedCitiesSearchHint": "Search for a city or place",
   "savedCitiesNoResults": "No locations found",
@@ -34,7 +46,7 @@
     }
   },
 
-  "weatherFeelsLike": "Feels like {value}°",
+  "weatherFeelsLike": "Feels like {value}",
   "@weatherFeelsLike": {
     "placeholders": {
       "value": {"type": "String"}
@@ -53,6 +65,13 @@
     }
   },
   "forecastTitle": "Next 5 days",
+  "forecastTemperatureRange": "{max} / {min}",
+  "@forecastTemperatureRange": {
+    "placeholders": {
+      "max": {"type": "String"},
+      "min": {"type": "String"}
+    }
+  },
   "weatherRetry": "Retry",
   "locationPermissionDenied": "Location access is needed to show the weather for your area. Please enable it in your device settings.",
   "signOut": "Sign out"

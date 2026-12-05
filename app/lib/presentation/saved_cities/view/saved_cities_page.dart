@@ -9,6 +9,7 @@ import 'package:weather/weather.dart';
 import '../../../injection/injection.dart';
 import '../../dashboard/bloc/dashboard_bloc.dart';
 import '../../dashboard/bloc/dashboard_event.dart';
+import '../../settings/bloc/temperature_unit_bloc.dart';
 import '../bloc/saved_cities_bloc.dart';
 
 class SavedCitiesPage extends StatelessWidget {
@@ -300,21 +301,23 @@ class _SavedCityWeatherPreview extends StatelessWidget {
       return Text(l10n.savedCitiesWeatherUnavailable);
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '${weather.temperature.round()}°C · ${weather.description}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        Text(
-          l10n.savedCitiesUpdatedAt(
-            DateFormat.yMMMd(localeName).add_jm().format(cachedAt),
+    return BlocBuilder<TemperatureUnitBloc, TemperatureUnitState>(
+      builder: (context, unitState) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${unitState.unit.format(weather.temperature)} · ${weather.description}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
+          Text(
+            l10n.savedCitiesUpdatedAt(
+              DateFormat.yMMMd(localeName).add_jm().format(cachedAt),
+            ),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
     );
   }
 }

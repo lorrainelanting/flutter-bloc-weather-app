@@ -184,11 +184,53 @@ abstract class AppLocalizations {
   /// **'Saved Cities Screen'**
   String get savedCitiesPlaceholder;
 
-  /// No description provided for @settingsPlaceholder.
+  /// No description provided for @settingsAccountUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Settings Screen'**
-  String get settingsPlaceholder;
+  /// **'Account information unavailable'**
+  String get settingsAccountUnavailable;
+
+  /// No description provided for @settingsTemperatureUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature Unit'**
+  String get settingsTemperatureUnit;
+
+  /// No description provided for @settingsDefaultLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Default Location'**
+  String get settingsDefaultLocation;
+
+  /// No description provided for @settingsDeviceLocationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses your device\'s current location for weather.'**
+  String get settingsDeviceLocationDescription;
+
+  /// No description provided for @settingsEditLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit default location'**
+  String get settingsEditLocation;
+
+  /// No description provided for @settingsUseDeviceLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use device location'**
+  String get settingsUseDeviceLocation;
+
+  /// No description provided for @settingsChooseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a default location'**
+  String get settingsChooseLocation;
+
+  /// No description provided for @settingsPreferenceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load or save preferences: {message}'**
+  String settingsPreferenceError(String message);
 
   /// No description provided for @savedCitiesSearchHint.
   ///
@@ -241,7 +283,7 @@ abstract class AppLocalizations {
   /// No description provided for @weatherFeelsLike.
   ///
   /// In en, this message translates to:
-  /// **'Feels like {value}°'**
+  /// **'Feels like {value}'**
   String weatherFeelsLike(String value);
 
   /// No description provided for @weatherHumidity.
@@ -261,6 +303,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next 5 days'**
   String get forecastTitle;
+
+  /// No description provided for @forecastTemperatureRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} / {min}'**
+  String forecastTemperatureRange(String max, String min);
 
   /// No description provided for @weatherRetry.
   ///

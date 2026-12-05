@@ -2,6 +2,8 @@ import 'package:get_it/get_it.dart';
 import 'package:core/core.dart';
 import 'package:weather/weather.dart';
 import 'package:auth/auth.dart';
+import 'package:location/location.dart';
+import 'package:temperature/temperature.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'injection.config.dart';
@@ -78,11 +80,29 @@ abstract class RegisterModule {
       SharedPreferencesSavedCitiesDataSource();
 
   @lazySingleton
+  DefaultLocationLocalDataSource get defaultLocationLocalDataSource =>
+      SharedPreferencesDefaultLocationDataSource();
+
+  @lazySingleton
+  TemperatureUnitLocalDataSource get temperatureUnitLocalDataSource =>
+      SharedPreferencesTemperatureUnitDataSource();
+
+  @lazySingleton
   WeatherRepository getWeatherRepository(
     OpenWeatherApiService apiService,
     AppConfig appConfig,
     SavedCitiesLocalDataSource localDataSource,
   ) => WeatherRepositoryImpl(apiService, appConfig, localDataSource);
+
+  @lazySingleton
+  DefaultLocationRepository getDefaultLocationRepository(
+    DefaultLocationLocalDataSource localDataSource,
+  ) => DefaultLocationRepositoryImpl(localDataSource);
+
+  @lazySingleton
+  TemperatureUnitRepository getTemperatureUnitRepository(
+    TemperatureUnitLocalDataSource localDataSource,
+  ) => TemperatureUnitRepositoryImpl(localDataSource);
 
   @injectable
   GetWeatherUseCase getGetWeatherUseCase(WeatherRepository repository) =>
@@ -115,6 +135,26 @@ abstract class RegisterModule {
   RemoveSavedCitiesUseCase getRemoveSavedCitiesUseCase(
     WeatherRepository repository,
   ) => RemoveSavedCitiesUseCase(repository);
+
+  @injectable
+  GetDefaultLocationUseCase getGetDefaultLocationUseCase(
+    DefaultLocationRepository repository,
+  ) => GetDefaultLocationUseCase(repository);
+
+  @injectable
+  SetDefaultLocationUseCase getSetDefaultLocationUseCase(
+    DefaultLocationRepository repository,
+  ) => SetDefaultLocationUseCase(repository);
+
+  @injectable
+  GetTemperatureUnitUseCase getGetTemperatureUnitUseCase(
+    TemperatureUnitRepository repository,
+  ) => GetTemperatureUnitUseCase(repository);
+
+  @injectable
+  SetTemperatureUnitUseCase getSetTemperatureUnitUseCase(
+    TemperatureUnitRepository repository,
+  ) => SetTemperatureUnitUseCase(repository);
 
   @injectable
   GetWeatherForSavedLocationUseCase getGetWeatherForSavedLocationUseCase(

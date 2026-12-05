@@ -15,11 +15,14 @@ class DashboardState extends Equatable {
   DashboardState copyWith({
     int? selectedIndex,
     WeatherLocation? selectedLocation,
+    bool clearSelectedLocation = false,
     int? selectionVersion,
   }) {
     return DashboardState(
       selectedIndex: selectedIndex ?? this.selectedIndex,
-      selectedLocation: selectedLocation ?? this.selectedLocation,
+      selectedLocation: clearSelectedLocation
+          ? null
+          : selectedLocation ?? this.selectedLocation,
       selectionVersion: selectionVersion ?? this.selectionVersion,
     );
   }
