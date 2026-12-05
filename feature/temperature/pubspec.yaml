@@ -1,0 +1,11 @@
+name: temperature
+description: Temperature unit feature package.
+version: 0.0.1
+publish_to: 'none'
+resolution: workspace
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  shared_preferences: ^2.5.3
