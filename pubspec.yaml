@@ -23,6 +23,8 @@ workspace:
   - core
   - feature/auth
   - feature/home
+  - feature/location
+  - feature/temperature
   - feature/weather
 
 flutter:
