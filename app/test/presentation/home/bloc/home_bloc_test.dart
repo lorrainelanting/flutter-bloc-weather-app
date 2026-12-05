@@ -70,6 +70,16 @@ void main() {
     expect(homeBloc.state, HomeInitial());
   });
 
+  test('isToday matches the local calendar day', () {
+    final now = DateTime.now();
+
+    expect(homeBloc.isToday(now), isTrue);
+    expect(
+      homeBloc.isToday(DateTime(now.year, now.month, now.day - 1)),
+      isFalse,
+    );
+  });
+
   blocTest<HomeBloc, HomeState>(
     'emits [HomeLoading, HomeLoaded] when LoadWeather is added successfully',
     build: () {

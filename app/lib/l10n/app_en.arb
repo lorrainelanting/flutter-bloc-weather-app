@@ -64,6 +64,7 @@
       "value": {"type": "String"}
     }
   },
+  "forecastToday": "Today",
   "forecastTitle": "Next 5 days",
   "forecastTemperatureRange": "{max} / {min}",
   "@forecastTemperatureRange": {

@@ -298,6 +298,12 @@ abstract class AppLocalizations {
   /// **'Wind {value} m/s'**
   String weatherWind(String value);
 
+  /// No description provided for @forecastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get forecastToday;
+
   /// No description provided for @forecastTitle.
   ///
   /// In en, this message translates to:

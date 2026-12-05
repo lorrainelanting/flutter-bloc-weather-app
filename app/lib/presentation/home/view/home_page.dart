@@ -127,9 +127,14 @@ class _HomeViewState extends State<HomeView> {
                       separatorBuilder: (_, _) => const Divider(height: 1),
                       itemBuilder: (context, index) {
                         final forecast = weather.forecasts[index];
+                        final isToday = context.read<HomeBloc>().isToday(
+                          forecast.date,
+                        );
                         return ListTile(
                           leading: _WeatherIcon(icon: forecast.icon),
-                          title: Text(forecast.day),
+                          title: Text(
+                            isToday ? l10n.forecastToday : forecast.day,
+                          ),
                           subtitle: Text(forecast.description),
                           trailing: Text(
                             l10n.forecastTemperatureRange(

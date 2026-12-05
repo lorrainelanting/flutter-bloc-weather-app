@@ -123,6 +123,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get forecastToday => 'Today';
+
+  @override
   String get forecastTitle => 'Next 5 days';
 
   @override

@@ -25,6 +25,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<LoadWeatherForSavedLocation>(_onLoadWeatherForSavedLocation);
   }
 
+  bool isToday(DateTime date) {
+    final now = DateTime.now();
+    return date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day;
+  }
+
   Future<void> _onLoadWeather(
     LoadWeather event,
     Emitter<HomeState> emit,
