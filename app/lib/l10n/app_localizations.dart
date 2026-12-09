@@ -136,6 +136,36 @@ abstract class AppLocalizations {
   /// **'Register with Google'**
   String get registerWithGoogle;
 
+  /// No description provided for @passwordMinimumLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters.'**
+  String get passwordMinimumLength;
+
+  /// No description provided for @passwordStrengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength: {strength}'**
+  String passwordStrengthLabel(String strength);
+
+  /// No description provided for @passwordStrengthWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get passwordStrengthWeak;
+
+  /// No description provided for @passwordStrengthFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get passwordStrengthFair;
+
+  /// No description provided for @passwordStrengthStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get passwordStrengthStrong;
+
   /// No description provided for @dashboardWeatherTitle.
   ///
   /// In en, this message translates to:

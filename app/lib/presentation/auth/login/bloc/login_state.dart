@@ -1,6 +1,12 @@
 import 'package:equatable/equatable.dart';
 
-enum LoginStatus { initial, loading, success, failure }
+enum LoginStatus {
+  initial,
+  loading,
+  success,
+  failure,
+  passwordValidationFailure,
+}
 
 class LoginState extends Equatable {
   final String email;
@@ -34,5 +40,11 @@ class LoginState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [email, password, status, errorMessage, navigateTo];
+  List<Object?> get props => [
+    email,
+    password,
+    status,
+    errorMessage,
+    navigateTo,
+  ];
 }

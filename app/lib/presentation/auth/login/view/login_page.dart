@@ -53,7 +53,7 @@ class LoginForm extends StatelessWidget {
               // Clear stack when going to dashboard
               navigationService.pushNamedAndRemoveUntil(
                 state.navigateTo!,
-                    (route) => false,
+                (route) => false,
               );
             } else {
               // Use pushNamed for Register so user can go back to Login
@@ -74,13 +74,27 @@ class LoginForm extends StatelessWidget {
               textInputAction: TextInputAction.next,
               autocorrect: false,
             ),
-            TextField(
-              onChanged: (password) =>
-                  context.read<LoginBloc>().add(LoginPasswordChanged(password)),
-              decoration: const InputDecoration(labelText: 'Password'),
-              obscureText: true,
-              textInputAction: TextInputAction.done,
-              autocorrect: false,
+            BlocBuilder<LoginBloc, LoginState>(
+              buildWhen: (previous, current) =>
+                  previous.password != current.password ||
+                  previous.status != current.status,
+              builder: (context, state) {
+                return TextField(
+                  onChanged: (password) => context.read<LoginBloc>().add(
+                    LoginPasswordChanged(password),
+                  ),
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    errorText:
+                        state.status == LoginStatus.passwordValidationFailure
+                        ? l10n.passwordMinimumLength
+                        : null,
+                  ),
+                  obscureText: true,
+                  textInputAction: TextInputAction.done,
+                  autocorrect: false,
+                );
+              },
             ),
             const SizedBox(height: 16),
             BlocBuilder<LoginBloc, LoginState>(
@@ -90,7 +104,9 @@ class LoginForm extends StatelessWidget {
                     : ElevatedButton(
                         onPressed: state.email.isEmpty || state.password.isEmpty
                             ? null
-                            : () => context.read<LoginBloc>().add(LoginSubmitted()),
+                            : () => context.read<LoginBloc>().add(
+                                LoginSubmitted(),
+                              ),
                         child: Text(l10n.loginButton),
                       );
               },

@@ -32,8 +32,14 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
         email: email,
         displayName: email.split('@').first,
       );
+    } else if (email == 'test2@example.com') {
+      throw WeakPasswordFailure(
+        "Password is too weak. Please choose a stronger password.",
+      );
     } else {
-      throw InvalidEmailAndPasswordFailure();
+      throw EmailAlreadyInUseFailure(
+        "Email is already in use. Please use a different email.",
+      );
     }
   }
 
@@ -45,14 +51,22 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     // Simulate network delay
     await Future.delayed(const Duration(seconds: 2));
 
+    if (!PasswordValidator.validate(password).isValid) {
+      throw const PasswordTooShortFailure();
+    }
+
     if (email == 'test@example.com') {
       return AuthResponse(
         id: '1',
         email: 'test@example.com',
         displayName: 'Jane',
       );
+    } else if (email == 'test0@example.com') {
+      throw InvalidEmailAndPasswordFailure();
     } else {
-      throw UserNotFoundFailure();
+      throw UserNotFoundFailure(
+        "User does not exist. Please check your email and password.",
+      );
     }
   }
 }

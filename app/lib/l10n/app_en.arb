@@ -7,6 +7,16 @@
   "registerTitle": "Register",
   "registerButton": "Register",
   "registerWithGoogle": "Register with Google",
+  "passwordMinimumLength": "Use at least 6 characters.",
+  "passwordStrengthLabel": "Password strength: {strength}",
+  "@passwordStrengthLabel": {
+    "placeholders": {
+      "strength": {"type": "String"}
+    }
+  },
+  "passwordStrengthWeak": "Weak",
+  "passwordStrengthFair": "Fair",
+  "passwordStrengthStrong": "Strong",
 
   "dashboardWeatherTitle": "Weather",
   "dashboardSavedCitiesTitle": "Saved Cities",

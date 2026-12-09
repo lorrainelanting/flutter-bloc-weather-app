@@ -51,10 +51,14 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         ),
       );
     } on AuthFailure catch (e) {
-      developer.log('LoginSubmitted: AuthFailure', error: e);
-      emit(
-        state.copyWith(status: LoginStatus.failure, errorMessage: e.message),
-      );
+      if (e is PasswordTooShortFailure) {
+        emit(state.copyWith(status: LoginStatus.passwordValidationFailure));
+      } else {
+        developer.log('LoginSubmitted: AuthFailure', error: e);
+        emit(
+          state.copyWith(status: LoginStatus.failure, errorMessage: e.message),
+        );
+      }
     } catch (e) {
       developer.log('LoginSubmitted: Unexpected error', error: e);
       emit(
