@@ -1,5 +1,22 @@
 # generic_app
 
+## Login/Register Mock Data
+
+### Login
+| Email             | Response                        |
+| :---              | :---                            |
+| test@example.com  | Success                         |
+| test0@example.com | InvalidEmailAndPasswordFailure  |
+| other email       | UserNotFoundFailure             |
+
+### Register
+| Email             | Response                        |
+| :---              | :---                            |
+| test1@example.com | Success                         |
+| test2@example.com | WeakPasswordFailure             |
+| other email       | EmailAlreadyInUseFailure        |
+
+
 # Architecture Documentation
 
 ## 1. Architectural Overview

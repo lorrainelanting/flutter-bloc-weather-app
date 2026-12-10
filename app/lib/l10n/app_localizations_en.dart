@@ -30,6 +30,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerWithGoogle => 'Register with Google';
 
   @override
+  String get passwordMinimumLength => 'Use at least 6 characters.';
+
+  @override
+  String passwordStrengthLabel(String strength) {
+    return 'Password strength: $strength';
+  }
+
+  @override
+  String get passwordStrengthWeak => 'Weak';
+
+  @override
+  String get passwordStrengthFair => 'Fair';
+
+  @override
+  String get passwordStrengthStrong => 'Strong';
+
+  @override
   String get dashboardWeatherTitle => 'Weather';
 
   @override
